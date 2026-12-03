@@ -1,7 +1,7 @@
 {
     "name": "shlinkio/shlink",
     "type": "project",
-    "homepage": "https://shlink.io",
+    "homepage": "https://getshlink.org",
     "description": "A self-hosted and PHP-based URL shortener application with CLI and REST interfaces",
     "license": "MIT",
     "authors": [
