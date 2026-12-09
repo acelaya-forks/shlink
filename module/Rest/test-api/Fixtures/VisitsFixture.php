@@ -47,7 +47,7 @@ class VisitsFixture extends AbstractFixture implements DependentFixtureInterface
         ));
         $manager->persist(Visit::forValidShortUrl(
             $defShortUrl,
-            Visitor::fromParams('shlink-tests-agent', 'https://app.shlink.io', ''),
+            Visitor::fromParams('shlink-tests-agent', 'https://app.getshlink.org', ''),
         ));
 
         /** @var ShortUrl $ghiShortUrl */
@@ -58,7 +58,7 @@ class VisitsFixture extends AbstractFixture implements DependentFixtureInterface
         ));
         $manager->persist(Visit::forValidShortUrl(
             $ghiShortUrl,
-            Visitor::fromParams('shlink-tests-agent', 'https://app.shlink.io', ''),
+            Visitor::fromParams('shlink-tests-agent', 'https://app.getshlink.org', ''),
         ));
 
         // Orphan visits (s.test is the default domain in tests env)

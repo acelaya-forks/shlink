@@ -36,7 +36,7 @@ class ShortUrlRedirectRuleServiceTest extends TestCase
     #[Test]
     public function rulesForShortUrlDelegatesToRepository(): void
     {
-        $shortUrl = ShortUrl::withLongUrl('https://shlink.io');
+        $shortUrl = ShortUrl::withLongUrl('https://getshlink.org');
         $rules = [
             new ShortUrlRedirectRule($shortUrl, 1, 'https://example.com/from-rule', new ArrayCollection([
                 RedirectCondition::forLanguage('en-US'),

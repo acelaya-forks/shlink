@@ -82,7 +82,7 @@ class MatomoVisitSenderTest extends TestCase
     {
         yield 'unlocated orphan visit' => [Visit::forBasePath(Visitor::empty()), null, []];
         yield 'located regular visit' => [
-            Visit::forValidShortUrl(ShortUrl::withLongUrl('https://shlink.io'), Visitor::empty())
+            Visit::forValidShortUrl(ShortUrl::withLongUrl('https://getshlink.org'), Visitor::empty())
                 ->locate(VisitLocation::fromLocation(new Location(
                     countryCode: 'US',
                     countryName: 'countryName',
@@ -133,7 +133,7 @@ class MatomoVisitSenderTest extends TestCase
         yield 'non-orphan visit' => [
             Visit::forValidShortUrl(
                 ShortUrl::create(
-                    new ShortUrlCreation('https://shlink.io', customSlug: 'bar'),
+                    new ShortUrlCreation('https://getshlink.org', customSlug: 'bar'),
                 ),
                 Visitor::empty(),
             ),

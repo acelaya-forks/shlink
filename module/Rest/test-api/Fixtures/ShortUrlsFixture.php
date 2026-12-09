@@ -33,7 +33,7 @@ class ShortUrlsFixture extends AbstractFixture implements DependentFixtureInterf
 
         $abcShortUrl = $this->setShortUrlDate(
             ShortUrl::create(new ShortUrlCreation(
-                longUrl: 'https://shlink.io',
+                longUrl: 'https://getshlink.org',
                 customSlug: 'abc123',
                 maxVisits: 2,
                 apiKey: $authorApiKey,
@@ -55,7 +55,7 @@ class ShortUrlsFixture extends AbstractFixture implements DependentFixtureInterf
         $manager->persist($defShortUrl);
 
         $customShortUrl = $this->setShortUrlDate(ShortUrl::create(new ShortUrlCreation(
-            longUrl: 'https://shlink.io',
+            longUrl: 'https://getshlink.org',
             customSlug: 'custom',
             maxVisits: 2,
             apiKey: $authorApiKey,
@@ -66,7 +66,7 @@ class ShortUrlsFixture extends AbstractFixture implements DependentFixtureInterf
 
         $ghiShortUrl = $this->setShortUrlDate(
             ShortUrl::create(new ShortUrlCreation(
-                longUrl: 'https://shlink.io/documentation/',
+                longUrl: 'https://getshlink.org/documentation/',
                 validUntil: Chronos::parse('2020-05-01'), // In the past
                 customSlug: 'ghi789',
             )),

@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use Doctrine\DBAL\Types\Type;
+use Doctrine\ORM\Configuration;
 use Doctrine\ORM\Events;
 use Happyr\DoctrineSpecification\Repository\EntitySpecificationRepository;
+use Psr\Container\ContainerInterface;
 use Shlinkio\Shlink\Core\Config\EnvVars;
 use Shlinkio\Shlink\Core\Visit\Listener\OrphanVisitsCountTracker;
 use Shlinkio\Shlink\Core\Visit\Listener\ShortUrlVisitsCountTracker;
@@ -82,6 +85,29 @@ return (static function (): array {
                 ],
             ],
             'connection' => $connection,
+        ],
+
+        // FIXME Temp workaround until https://github.com/doctrine/dbal/issues/7642 is fixed
+        'dependencies' => [
+            'delegators' => [
+                Configuration::class => [
+                    static function (ContainerInterface $container, string $name, callable $callback): Configuration {
+                        /** @var Configuration $config */
+                        $config = $callback();
+
+                        $prevRegistry = $config->getTypeProvider();
+                        foreach ($prevRegistry as $name => $type) {
+                            if (!Type::hasType($name)) {
+                                Type::addType($name, $type);
+                            }
+                        }
+
+                        $config->setTypeProvider(Type::getTypeRegistry());
+
+                        return $config;
+                    },
+                ],
+            ],
         ],
     ];
 })();
