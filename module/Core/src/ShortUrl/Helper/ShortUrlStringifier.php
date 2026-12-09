@@ -24,10 +24,22 @@ readonly class ShortUrlStringifier implements ShortUrlStringifierInterface
     public function stringify(ShortUrl|ShortUrlIdentifier $shortUrl): string
     {
         $shortUrlIdentifier = $shortUrl instanceof ShortUrl ? ShortUrlIdentifier::fromShortUrl($shortUrl) : $shortUrl;
+
+        // The raw domain may contain both the domain and a common base path. We need to split it.
+        $rawDomain = $this->domain($shortUrlIdentifier);
+        [$host, $path] = (static function () use ($rawDomain) {
+            if ($rawDomain === '') {
+                return ['', ''];
+            }
+
+            $tempUri = new Uri('https://' . $rawDomain);
+            return [$tempUri->getHost(), $tempUri->getPath()];
+        })();
+
         $uriWithoutShortCode = new Uri()
             ->withScheme($this->urlShortenerOptions->schema)
-            ->withHost($this->domain($shortUrlIdentifier))
-            ->withPath($this->basePath)
+            ->withHost($host)
+            ->withPath($path . $this->basePath)
             ->__toString();
 
         // The short code needs to be appended to avoid it from being URL-encoded

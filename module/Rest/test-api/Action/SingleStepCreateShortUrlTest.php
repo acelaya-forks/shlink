@@ -46,7 +46,7 @@ class SingleStepCreateShortUrlTest extends ApiTestCase
     private function createShortUrl(string|null $format = 'json', string|null $apiKey = null): ResponseInterface
     {
         $query = [
-            'longUrl' => 'https://app.shlink.io',
+            'longUrl' => 'https://app.getshlink.org',
             'apiKey' => $apiKey,
             'format' => $format,
         ];

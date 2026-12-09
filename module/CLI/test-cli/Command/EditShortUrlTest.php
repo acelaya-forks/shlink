@@ -16,7 +16,7 @@ class EditShortUrlTest extends CliTestCase
     public function longUrlCanBeEdited(): void
     {
         [$originalOutput] = $this->exec([ResolveUrlCommand::NAME, 'abc123']);
-        self::assertStringContainsString('Long URL: https://shlink.io', $originalOutput);
+        self::assertStringContainsString('Long URL: https://getshlink.org', $originalOutput);
 
         [, $exitCode] = $this->exec([EditShortUrlCommand::NAME, 'abc123', '--long-url', 'https://example.com']);
         self::assertEquals(Command::SUCCESS, $exitCode);
