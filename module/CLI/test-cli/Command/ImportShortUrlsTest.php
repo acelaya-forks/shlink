@@ -40,7 +40,7 @@ class ImportShortUrlsTest extends CliTestCase
             $handle,
             <<<CSV
                 longURL;tags;domain;short code;Title
-                https://shlink.io;foo,baz;s.test;testing-default-domain-import-1;
+                https://getshlink.org;foo,baz;s.test;testing-default-domain-import-1;
                 https://example.com;foo;s.test;testing-default-domain-import-2;
                 CSV,
         );
@@ -64,7 +64,7 @@ class ImportShortUrlsTest extends CliTestCase
 
         [$output] = $this->exec([ImportCommand::NAME, 'csv'], [$this->tempCsvFile, ';']);
 
-        self::assertStringContainsString('https://shlink.io: Imported', $output);
+        self::assertStringContainsString('https://getshlink.org: Imported', $output);
         self::assertStringContainsString('https://example.com: Imported', $output);
 
         [$listOutput1] = $this->exec(
