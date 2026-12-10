@@ -37,7 +37,7 @@
         "mezzio/mezzio": "^3.28",
         "mezzio/mezzio-fastroute": "^3.14",
         "mezzio/mezzio-problem-details": "^1.19",
-        "mezzio/mezzio-valinor": "^1.0",
+        "shlink/mezzio-valinor": "^1.1",
         "mlocati/ip-lib": "^1.22",
         "pagerfanta/core": "^3.8",
         "ramsey/uuid": "^4.9",

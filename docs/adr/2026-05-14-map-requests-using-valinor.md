@@ -11,7 +11,7 @@ This package (together with `laminas/laminas-filter` and `laminas/laminas-valida
 
 * Is starting to be left behind, blocking the update to `laminas/laminas-servicemanager` 4 for a couple of years already.
 * Defining filtering and validation rules is verbose.
-* It's not super straightforward to follow when dealing with complex or nested data structures (see [RedirectRulesInputFilter](https://github.com/shlinkio/shlink/blob/f3f351afe56b31baaf4124caa31b191c44dd620e/module/Core/src/RedirectRule/Model/Validation/RedirectRulesInputFilter.php)).
+* It's not super straightforward to follow when dealing with complex or nested data structures (see [RedirectRulesInputFilter](https://github.com/getshlink/shlink/blob/f3f351afe56b31baaf4124caa31b191c44dd620e/module/Core/src/RedirectRule/Model/Validation/RedirectRulesInputFilter.php)).
 * Forces some type definitions to be duplicated between validation rules and DTOs (a field is a number, a field is a date with a particular format, etc.)
 
 Because of that, I've been considering using the `cuyz/valinor` package, which allows to map data structures into objects, with implicit validation based on types and PHPStan annotations.
