@@ -15,7 +15,7 @@ jobs:
       matrix:
         php-version: ['8.4', '8.5', '8.6']
     env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # rr get-
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # rr get-binary picks this env automatically
     steps:
       - uses: actions/checkout@v5
       - name: Start postgres database server
