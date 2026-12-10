@@ -36,7 +36,7 @@ The idea is that you can just generate a container using the image and provide t
 
 First, make sure the host where you are going to run shlink fulfills these requirements:
 
-* PHP 8.4 or 8.5
+* PHP 8.4, 8.5 or 8.6
 * The next PHP extensions: json, curl, pdo, intl, gd and gmp/bcmath.
     * apcu extension is recommended if you don't plan to use RoadRunner.
     * sockets and bcmath extensions are required if you want to integrate with a RabbitMQ instance.
@@ -88,9 +88,9 @@ Once shlink is installed, there are two main ways to interact with it:
 
     It is probably a good idea to symlink the CLI entry point (`bin/cli`) to somewhere in your path, so that you can run shlink from any directory.
 
-* **The REST API**: The complete docs on how to use the API can be found [here](https://getshlink.org/documentation/api-docs), and a sandbox which also documents every endpoint can be found in the [API Spec](https://api-spec.shlink.io/) portal.
+* **The REST API**: The complete docs on how to use the API can be found [here](https://getshlink.org/documentation/api-docs), and a sandbox which also documents every endpoint can be found in the [API Spec](https://api-spec.getshlink.org/) portal.
 
-    However, you probably don't want to consume the raw API yourself. That's why a nice [web client](https://github.com/shlinkio/shlink-web-client) is provided that can be directly used from [https://app.getshlink.org](https://app.shlink.io), or hosted by yourself.
+    However, you probably don't want to consume the raw API yourself. That's why a nice [web client](https://github.com/shlinkio/shlink-web-client) is provided that can be directly used from [https://app.getshlink.org](https://app.getshlink.org), or hosted by yourself.
 
 Both the API and CLI allow you to do mostly the same operations, except for API key management, which can be done from the command line interface only.
 
