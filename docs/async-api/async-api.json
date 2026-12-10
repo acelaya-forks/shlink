@@ -6,7 +6,7 @@
         "description": "Shlink, the self-hosted URL shortener",
         "license": {
             "name": "MIT",
-            "url": "https://github.com/shlinkio/shlink/blob/develop/LICENSE"
+            "url": "https://github.com/getshlink/shlink/blob/develop/LICENSE"
         }
     },
     "defaultContentType": "application/json",
