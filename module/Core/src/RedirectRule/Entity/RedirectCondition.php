@@ -6,6 +6,7 @@ namespace Shlinkio\Shlink\Core\RedirectRule\Entity;
 
 use Cake\Chronos\Chronos;
 use JsonSerializable;
+use Override;
 use Psr\Http\Message\ServerRequestInterface;
 use Shlinkio\Shlink\Common\Entity\AbstractEntity;
 use Shlinkio\Shlink\Core\Model\Browser;
@@ -20,9 +21,9 @@ use function Shlinkio\Shlink\Common\normalizeDate;
 use function Shlinkio\Shlink\Core\acceptLanguageToLocales;
 use function Shlinkio\Shlink\Core\ArrayUtils\some;
 use function Shlinkio\Shlink\Core\geolocationFromRequest;
-use function Shlinkio\Shlink\Core\ipAddressFromRequest;
 use function Shlinkio\Shlink\Core\normalizeLocale;
 use function Shlinkio\Shlink\Core\splitLocale;
+use function Shlinkio\Shlink\Geolocation\ipAddressFromRequest;
 use function sprintf;
 use function strcasecmp;
 use function trim;
@@ -237,6 +238,7 @@ class RedirectCondition extends AbstractEntity implements JsonSerializable
         return $browser !== null && $browser->value === $this->matchValue;
     }
 
+    #[Override]
     public function jsonSerialize(): array
     {
         return [

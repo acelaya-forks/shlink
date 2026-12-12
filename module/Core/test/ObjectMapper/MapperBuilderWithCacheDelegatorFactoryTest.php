@@ -8,6 +8,7 @@ use CuyZ\Valinor\Cache\FileSystemCache;
 use CuyZ\Valinor\Cache\FileWatchingCache;
 use CuyZ\Valinor\Library\Settings;
 use CuyZ\Valinor\MapperBuilder;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\MockObject\Stub;
@@ -24,12 +25,14 @@ class MapperBuilderWithCacheDelegatorFactoryTest extends TestCase
     private ContainerInterface&Stub $container;
     private MapperBuilder $baseBuilder;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->container = $this->createStub(ContainerInterface::class);
         $this->baseBuilder = new MapperBuilder();
     }
 
+    #[Override]
     protected function tearDown(): void
     {
         putenv(EnvVars::APP_ENV->value);
@@ -42,7 +45,7 @@ class MapperBuilderWithCacheDelegatorFactoryTest extends TestCase
     {
         putenv(EnvVars::APP_ENV->value . '=' . $env);
 
-        $builder = (new MapperBuilderWithCacheDelegatorFactory())($this->container, '', fn () => $this->baseBuilder);
+        $builder = new MapperBuilderWithCacheDelegatorFactory()($this->container, '', fn () => $this->baseBuilder);
         $reflection = new ReflectionObject($builder);
         /** @var Settings $settings */
         $settings = $reflection->getProperty('settings')->getValue($builder);
@@ -56,7 +59,7 @@ class MapperBuilderWithCacheDelegatorFactoryTest extends TestCase
     {
         putenv(EnvVars::APP_ENV->value . '=prod');
 
-        $builder = (new MapperBuilderWithCacheDelegatorFactory())($this->container, '', fn () => $this->baseBuilder);
+        $builder = new MapperBuilderWithCacheDelegatorFactory()($this->container, '', fn () => $this->baseBuilder);
         $reflection = new ReflectionObject($builder);
         /** @var Settings $settings */
         $settings = $reflection->getProperty('settings')->getValue($builder);

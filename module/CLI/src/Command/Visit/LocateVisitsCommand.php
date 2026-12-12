@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shlinkio\Shlink\CLI\Command\Visit;
 
+use Override;
 use Shlinkio\Shlink\CLI\Command\Util\CommandUtils;
 use Shlinkio\Shlink\CLI\Command\Util\LockConfig;
 use Shlinkio\Shlink\Common\Util\IpAddress;
@@ -14,7 +15,7 @@ use Shlinkio\Shlink\Core\Visit\Geolocation\VisitGeolocationHelperInterface;
 use Shlinkio\Shlink\Core\Visit\Geolocation\VisitLocatorInterface;
 use Shlinkio\Shlink\Core\Visit\Geolocation\VisitToLocationHelperInterface;
 use Shlinkio\Shlink\Core\Visit\Model\UnlocatableIpType;
-use Shlinkio\Shlink\IpGeolocation\Model\Location;
+use Shlinkio\Shlink\Geolocation\Model\Location;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
@@ -121,6 +122,7 @@ class LocateVisitsCommand extends Command implements VisitGeolocationHelperInter
     /**
      * @throws IpCannotBeLocatedException
      */
+    #[Override]
     public function geolocateVisit(Visit $visit): Location
     {
         $ipAddr = $visit->remoteAddr ?? '?';
@@ -143,6 +145,7 @@ class LocateVisitsCommand extends Command implements VisitGeolocationHelperInter
         }
     }
 
+    #[Override]
     public function onVisitLocated(VisitLocation $visitLocation, Visit $visit): void
     {
         if (!$visitLocation->isEmpty) {

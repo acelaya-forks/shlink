@@ -366,7 +366,7 @@ class CreateShortUrlTest extends ApiTestCase
     private function createShortUrl(array $body = [], string $apiKey = 'valid_api_key', string $version = '2'): array
     {
         if (!isset($body['longUrl'])) {
-            $body['longUrl'] = 'https://app.shlink.io';
+            $body['longUrl'] = 'https://app.getshlink.org';
         }
         $resp = $this->callApiWithKey(
             self::METHOD_POST,

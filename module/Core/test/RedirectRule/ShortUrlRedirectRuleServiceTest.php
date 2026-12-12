@@ -7,6 +7,7 @@ namespace ShlinkioTest\Shlink\Core\RedirectRule;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -25,6 +26,7 @@ class ShortUrlRedirectRuleServiceTest extends TestCase
     private EntityManagerInterface&MockObject $em;
     private ShortUrlRedirectRuleService $ruleService;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->em = $this->createMock(EntityManagerInterface::class);
@@ -34,7 +36,7 @@ class ShortUrlRedirectRuleServiceTest extends TestCase
     #[Test]
     public function rulesForShortUrlDelegatesToRepository(): void
     {
-        $shortUrl = ShortUrl::withLongUrl('https://shlink.io');
+        $shortUrl = ShortUrl::withLongUrl('https://getshlink.org');
         $rules = [
             new ShortUrlRedirectRule($shortUrl, 1, 'https://example.com/from-rule', new ArrayCollection([
                 RedirectCondition::forLanguage('en-US'),

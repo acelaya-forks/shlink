@@ -7,6 +7,7 @@ namespace ShlinkioTest\Shlink\Core\Visit;
 use Fig\Http\Message\RequestMethodInterface;
 use Laminas\Diactoros\ServerRequestFactory;
 use Mezzio\Router\Middleware\ImplicitHeadMiddleware;
+use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -19,7 +20,7 @@ use Shlinkio\Shlink\Core\Visit\Model\Visitor;
 use Shlinkio\Shlink\Core\Visit\RequestTracker;
 use Shlinkio\Shlink\Core\Visit\VisitsTrackerInterface;
 
-use const Shlinkio\Shlink\IP_ADDRESS_REQUEST_ATTRIBUTE;
+use const Shlinkio\Shlink\Geolocation\IP_ADDRESS_REQUEST_ATTRIBUTE;
 
 class RequestTrackerTest extends TestCase
 {
@@ -30,6 +31,7 @@ class RequestTrackerTest extends TestCase
     private MockObject&NotFoundType $notFoundType;
     private ServerRequestInterface $request;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->visitsTracker = $this->createMock(VisitsTrackerInterface::class);

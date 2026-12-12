@@ -8,6 +8,7 @@ use Cake\Chronos\Chronos;
 use Doctrine\Common\DataFixtures\AbstractFixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+use Override;
 use ReflectionObject;
 use Shlinkio\Shlink\Core\ShortUrl\Entity\ShortUrl;
 use Shlinkio\Shlink\Core\ShortUrl\Model\ShortUrlCreation;
@@ -16,11 +17,13 @@ use Shlinkio\Shlink\Rest\Entity\ApiKey;
 
 class ShortUrlsFixture extends AbstractFixture implements DependentFixtureInterface
 {
+    #[Override]
     public function getDependencies(): array
     {
         return [ApiKeyFixture::class, TagsFixture::class];
     }
 
+    #[Override]
     public function load(ObjectManager $manager): void
     {
         $relationResolver = new PersistenceShortUrlRelationResolver($manager); // @phpstan-ignore-line
@@ -30,7 +33,7 @@ class ShortUrlsFixture extends AbstractFixture implements DependentFixtureInterf
 
         $abcShortUrl = $this->setShortUrlDate(
             ShortUrl::create(new ShortUrlCreation(
-                longUrl: 'https://shlink.io',
+                longUrl: 'https://getshlink.org',
                 customSlug: 'abc123',
                 maxVisits: 2,
                 apiKey: $authorApiKey,
@@ -52,7 +55,7 @@ class ShortUrlsFixture extends AbstractFixture implements DependentFixtureInterf
         $manager->persist($defShortUrl);
 
         $customShortUrl = $this->setShortUrlDate(ShortUrl::create(new ShortUrlCreation(
-            longUrl: 'https://shlink.io',
+            longUrl: 'https://getshlink.org',
             customSlug: 'custom',
             maxVisits: 2,
             apiKey: $authorApiKey,
@@ -63,7 +66,7 @@ class ShortUrlsFixture extends AbstractFixture implements DependentFixtureInterf
 
         $ghiShortUrl = $this->setShortUrlDate(
             ShortUrl::create(new ShortUrlCreation(
-                longUrl: 'https://shlink.io/documentation/',
+                longUrl: 'https://getshlink.org/documentation/',
                 validUntil: Chronos::parse('2020-05-01'), // In the past
                 customSlug: 'ghi789',
             )),

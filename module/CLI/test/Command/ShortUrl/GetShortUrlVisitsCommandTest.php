@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ShlinkioTest\Shlink\CLI\Command\ShortUrl;
 
 use Cake\Chronos\Chronos;
+use Override;
 use Pagerfanta\Adapter\ArrayAdapter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -21,7 +22,7 @@ use Shlinkio\Shlink\Core\Visit\Entity\VisitLocation;
 use Shlinkio\Shlink\Core\Visit\Model\Visitor;
 use Shlinkio\Shlink\Core\Visit\Model\VisitsParams;
 use Shlinkio\Shlink\Core\Visit\VisitsStatsHelperInterface;
-use Shlinkio\Shlink\IpGeolocation\Model\Location;
+use Shlinkio\Shlink\Geolocation\Model\Location;
 use ShlinkioTest\Shlink\CLI\Util\CliTestUtils;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -32,6 +33,7 @@ class GetShortUrlVisitsCommandTest extends TestCase
     private CommandTester $commandTester;
     private MockObject&VisitsStatsHelperInterface $visitsHelper;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->visitsHelper = $this->createMock(VisitsStatsHelperInterface::class);
@@ -117,6 +119,34 @@ class GetShortUrlVisitsCommandTest extends TestCase
         $output = $this->commandTester->getDisplay();
 
         self::assertEquals($getExpectedOutput($visit->date), $output);
+    }
+
+    #[Test]
+    public function formulasAreEscapedInCsvOutput(): void
+    {
+        $maliciousVisit = Visit::forValidShortUrl(ShortUrl::createFake(), Visitor::fromParams('=1+1', '@SUM(A1)'));
+        $regularVisit = Visit::forValidShortUrl(
+            ShortUrl::createFake(),
+            Visitor::fromParams('Mozilla/5.0', 'https://example.com'),
+        );
+        $shortCode = 'abc123';
+        $this->visitsHelper
+            ->expects($this->once())
+            ->method('visitsForShortUrl')
+            ->willReturn(new Paginator(new ArrayAdapter([$maliciousVisit, $regularVisit])));
+
+        $this->commandTester->execute(['short-code' => $shortCode, '--format' => VisitsListFormat::CSV->value]);
+        $output = $this->commandTester->getDisplay();
+
+        self::assertEquals(
+            <<<OUTPUT
+                Date,"Potential bot","User agent",Referer,Country,Region,City,"Visited URL","Redirect URL",Type
+                {$maliciousVisit->date->toAtomString()},,'=1+1,'@SUM(A1),Unknown,Unknown,Unknown,,Unknown,valid_short_url
+                {$regularVisit->date->toAtomString()},,Mozilla/5.0,https://example.com,Unknown,Unknown,Unknown,,Unknown,valid_short_url
+
+                OUTPUT,
+            $output,
+        );
     }
 
     public static function provideOutput(): iterable

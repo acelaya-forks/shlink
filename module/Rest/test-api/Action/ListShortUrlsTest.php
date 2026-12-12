@@ -18,7 +18,7 @@ class ListShortUrlsTest extends ApiTestCase
     private const array SHORT_URL_SHLINK_WITH_TITLE = [
         'shortCode' => 'abc123',
         'shortUrl' => 'http://s.test/abc123',
-        'longUrl' => 'https://shlink.io',
+        'longUrl' => 'https://getshlink.org',
         'dateCreated' => '2018-05-01T00:00:00+00:00',
         'visitsSummary' => [
             'total' => 3,
@@ -40,7 +40,7 @@ class ListShortUrlsTest extends ApiTestCase
     private const array SHORT_URL_DOCS = [
         'shortCode' => 'ghi789',
         'shortUrl' => 'http://s.test/ghi789',
-        'longUrl' => 'https://shlink.io/documentation/',
+        'longUrl' => 'https://getshlink.org/documentation/',
         'dateCreated' => '2018-05-01T00:00:00+00:00',
         'visitsSummary' => [
             'total' => 2,
@@ -106,7 +106,7 @@ class ListShortUrlsTest extends ApiTestCase
     private const array SHORT_URL_CUSTOM_SLUG = [
         'shortCode' => 'custom',
         'shortUrl' => 'http://s.test/custom',
-        'longUrl' => 'https://shlink.io',
+        'longUrl' => 'https://getshlink.org',
         'dateCreated' => '2019-01-01T00:00:20+00:00',
         'visitsSummary' => [
             'total' => 0,

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shlinkio\Shlink\Core\ShortUrl\Helper;
 
 use Laminas\Diactoros\Uri;
+use Override;
 use Shlinkio\Shlink\Core\Config\Options\UrlShortenerOptions;
 use Shlinkio\Shlink\Core\ShortUrl\Entity\ShortUrl;
 use Shlinkio\Shlink\Core\ShortUrl\Model\ShortUrlIdentifier;
@@ -18,21 +19,40 @@ readonly class ShortUrlStringifier implements ShortUrlStringifierInterface
         private string $basePath = '',
     ) {}
 
+    #[Override]
+    /** @inheritDoc */
     public function stringify(ShortUrl|ShortUrlIdentifier $shortUrl): string
     {
         $shortUrlIdentifier = $shortUrl instanceof ShortUrl ? ShortUrlIdentifier::fromShortUrl($shortUrl) : $shortUrl;
+
+        // The raw domain may contain both the domain and a common base path. We need to split it.
+        $rawDomain = $this->domain($shortUrlIdentifier);
+        [$host, $path] = (static function () use ($rawDomain) {
+            if ($rawDomain === '') {
+                return ['', ''];
+            }
+
+            $tempUri = new Uri('https://' . $rawDomain);
+            return [$tempUri->getHost(), $tempUri->getPath()];
+        })();
+
         $uriWithoutShortCode = new Uri()
             ->withScheme($this->urlShortenerOptions->schema)
-            ->withHost($this->resolveDomain($shortUrlIdentifier))
-            ->withPath($this->basePath)
+            ->withHost($host)
+            ->withPath($path . $this->basePath)
             ->__toString();
 
         // The short code needs to be appended to avoid it from being URL-encoded
         return sprintf('%s/%s', $uriWithoutShortCode, $shortUrlIdentifier->shortCode);
     }
 
-    private function resolveDomain(ShortUrlIdentifier $shortUrlIdentifier): string
+    #[Override]
+    /** @inheritDoc */
+    public function domain(ShortUrl|ShortUrlIdentifier $shortUrlIdentifier): string
     {
-        return $shortUrlIdentifier->domain ?? $this->urlShortenerOptions->defaultDomain;
+        $authority = $shortUrlIdentifier instanceof ShortUrl
+            ? $shortUrlIdentifier->domain?->authority
+            : $shortUrlIdentifier->domain;
+        return $authority ?? $this->urlShortenerOptions->defaultDomain;
     }
 }

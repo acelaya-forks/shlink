@@ -43,6 +43,12 @@ message = "Casting `mixed` to `bool`."
 count = 1
 
 [[issues]]
+file = "config/autoload/geolocation.global.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
 file = "config/autoload/ip-address.global.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `Shlinkio\Shlink\Core\splitByComma`: expected `null|string`, but found `mixed`.'
@@ -106,18 +112,6 @@ count = 1
 file = "config/container.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "config/params/shlink_dev_env.php"
-code = "invalid-property-access"
-message = "Attempting to access a property on a non-object type (`never`)."
-count = 1
-
-[[issues]]
-file = "config/params/shlink_dev_env.php"
-code = "non-existent-class-constant"
-message = "Enum constant or case `MERCURE_VERSION` does not exist."
 count = 1
 
 [[issues]]
@@ -271,18 +265,6 @@ message = "Redundant `&&` operation: left operand is evaluated and right operand
 count = 1
 
 [[issues]]
-file = "module/CLI/src/Command/ShortUrl/DeleteExpiredShortUrlsCommand.php"
-code = "redundant-condition"
-message = "Redundant condition"
-count = 1
-
-[[issues]]
-file = "module/CLI/src/Command/ShortUrl/ListShortUrlsCommand.php"
-code = "invalid-array-element-key"
-message = "Cannot use spread operator on an iterable with key type `mixed`."
-count = 1
-
-[[issues]]
 file = "module/CLI/src/Command/ShortUrl/ListShortUrlsCommand.php"
 code = "less-specific-nested-return-statement"
 message = '''Returned type `array{'API Key Name'?: (closure(array<array-key, mixed>, Shlinkio\Shlink\Core\ShortUrl\Entity\ShortUrl): null|string), 'Date created': (closure(array<array-key, mixed>): mixed), 'Domain'?: (closure(array<array-key, mixed>, Shlinkio\Shlink\Core\ShortUrl\Entity\ShortUrl): string), 'Long URL': (closure(array<array-key, mixed>): mixed), 'Short Code': (closure(array<array-key, mixed>): mixed), 'Short URL': (closure(array<array-key, mixed>): mixed), 'Tags'?: (closure(array<array-key, mixed>): string), 'Title': (closure(array<array-key, mixed>): mixed), 'Visits count': (closure(array<array-key, mixed>): mixed)}` is less specific than the declared return type `array<string, (callable(array<array-key, mixed>, Shlinkio\Shlink\Core\ShortUrl\Entity\ShortUrl): null|string)>` for function `Shlinkio\Shlink\CLI\Command\ShortUrl\ListShortUrlsCommand::resolveColumnsMap` due to nested 'mixed'.'''
@@ -297,13 +279,13 @@ count = 1
 [[issues]]
 file = "module/CLI/src/Command/ShortUrl/ListShortUrlsCommand.php"
 code = "mixed-property-access"
-message = "Attempting to access a property on a non-object type (`mixed`)."
+message = "Attempting to access property `$total` on a non-object type (`mixed`)."
 count = 1
 
 [[issues]]
 file = "module/CLI/src/Command/Visit/VisitsCommandUtils.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `League\Csv\Writer::insertAll`: expected `League\Csv\TabularData|League\Csv\TabularDataProvider|iterable<mixed, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `League\Csv\Writer::insertAll`: expected `League\Csv\TabularData<object>|League\Csv\TabularDataProvider|iterable<mixed, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
@@ -476,6 +458,24 @@ count = 1
 
 [[issues]]
 file = "module/CLI/test/ApiKey/RoleResolverTest.php"
+code = "deprecated-property"
+message = 'Use of deprecated property `Shlinkio\Shlink\CLI\Command\Api\Input\ApiKeyInput::$authorOnly`.'
+count = 2
+
+[[issues]]
+file = "module/CLI/test/ApiKey/RoleResolverTest.php"
+code = "deprecated-property"
+message = 'Use of deprecated property `Shlinkio\Shlink\CLI\Command\Api\Input\ApiKeyInput::$domain`.'
+count = 3
+
+[[issues]]
+file = "module/CLI/test/ApiKey/RoleResolverTest.php"
+code = "deprecated-property"
+message = 'Use of deprecated property `Shlinkio\Shlink\CLI\Command\Api\Input\ApiKeyInput::$noOrphanVisits`.'
+count = 1
+
+[[issues]]
+file = "module/CLI/test/ApiKey/RoleResolverTest.php"
 code = "invalid-array-element-key"
 message = "Cannot use spread operator on an iterable with key type `mixed`."
 count = 2
@@ -535,28 +535,28 @@ message = "Cannot reliably increment a `mixed` operand."
 count = 2
 
 [[issues]]
-file = "module/CLI/test/RedirectRule/RedirectRuleHandlerTest.php"
-code = "redundant-comparison"
-message = "Redundant `<` comparison: left-hand side is always less than right-hand side."
-count = 1
-
-[[issues]]
-file = "module/CLI/test/RedirectRule/RedirectRuleHandlerTest.php"
-code = "redundant-logical-operation"
-message = "Redundant `&&` operation: left operand is always truthy and right operand is evaluated."
-count = 1
-
-[[issues]]
 file = "module/CLI/test/Util/CliTestUtils.php"
 code = "invalid-return-statement"
 message = 'Invalid return type for function `ShlinkioTest\Shlink\CLI\Util\CliTestUtils::createCommandStub`: expected `PHPUnit\Framework\MockObject\Stub&Symfony\Component\Console\Command\Command`, but found `PHPUnit\Framework\MockObject\MockObject|PHPUnit\Framework\MockObject\Stub`.'
 count = 1
 
 [[issues]]
+file = "module/CLI/test/Util/CliTestUtils.php"
+code = "named-argument-not-allowed"
+message = 'Named arguments are not allowed for `PHPUnit\Framework\MockObject\Generator\Generator::testDouble`.'
+count = 3
+
+[[issues]]
 file = "module/Core/functions/array-utils.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #2 of `callable`: expected `string|unknown-ref(Shlinkio\Shlink\Core\ArrayUtils\number)`, but found `mixed`.'
 count = 2
+
+[[issues]]
+file = "module/Core/functions/array-utils.php"
+code = "mixed-array-index"
+message = '''Invalid index type `mixed` used in array assignment on `array<array-key, ('R.shlinkio\shlink\core\arrayutils\map() extends mixed)>`.'''
+count = 1
 
 [[issues]]
 file = "module/Core/functions/array-utils.php"
@@ -608,12 +608,6 @@ count = 1
 
 [[issues]]
 file = "module/Core/functions/functions.php"
-code = "mixed-array-access"
-message = "Unsafe array access on type `nonnull`."
-count = 1
-
-[[issues]]
-file = "module/Core/functions/functions.php"
 code = "mixed-array-assignment"
 message = "Unsafe array assignment on type `mixed`."
 count = 1
@@ -638,12 +632,6 @@ count = 1
 
 [[issues]]
 file = "module/Core/functions/functions.php"
-code = "mixed-method-access"
-message = "Attempting to access a method on a non-object type (`nonnull`)."
-count = 1
-
-[[issues]]
-file = "module/Core/functions/functions.php"
 code = "mixed-return-statement"
 message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\enumSide`. Saw type `nonnull`.'
 count = 1
@@ -651,19 +639,7 @@ count = 1
 [[issues]]
 file = "module/Core/functions/functions.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\generateRandomShortCode`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "module/Core/functions/functions.php"
-code = "mixed-return-statement"
 message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\geolocationFromRequest`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "module/Core/functions/functions.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\ipAddressFromRequest`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
@@ -687,7 +663,7 @@ count = 1
 [[issues]]
 file = "module/Core/functions/functions.php"
 code = "possibly-null-argument"
-message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<('K.preg_replace() extends array-key), string>|string` does not accept it."
 count = 1
 
 [[issues]]
@@ -767,6 +743,12 @@ file = "module/Core/migrations/Version20240224115725.php"
 code = "deprecated-method"
 message = 'Call to deprecated method: `Doctrine\DBAL\Schema\Table::setPrimaryKey`.'
 count = 2
+
+[[issues]]
+file = "module/Core/migrations/Version20240226214216.php"
+code = "mixed-array-index"
+message = "Invalid index type `mixed` used in array assignment on `array<array-key, int(2)|int(3)>`."
+count = 1
 
 [[issues]]
 file = "module/Core/migrations/Version20240226214216.php"
@@ -1093,12 +1075,6 @@ message = 'Invalid argument type for argument #3 of `Shlinkio\Shlink\Core\Config
 count = 1
 
 [[issues]]
-file = "module/Core/src/Config/Options/CorsOptions.php"
-code = "mixed-property-type-coercion"
-message = "A value with a less specific type `array<array-key, mixed>|string('*')|string('<origin>')` is being assigned to property `$allowOrigins` (array<array-key, string>|string('*')|string('<origin>'))."
-count = 1
-
-[[issues]]
 file = "module/Core/src/Config/Options/DeleteShortUrlsOptions.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
@@ -1154,12 +1130,6 @@ count = 1
 
 [[issues]]
 file = "module/Core/src/Config/Options/RobotsOptions.php"
-code = "less-specific-nested-argument-type"
-message = 'Argument type mismatch for argument #2 of `Shlinkio\Shlink\Core\Config\Options\RobotsOptions::__construct`: expected `array<array-key, string>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "module/Core/src/Config/Options/RobotsOptions.php"
 code = "mixed-argument"
 message = 'Invalid argument type for argument #1 of `Shlinkio\Shlink\Core\splitByComma`: expected `null|string`, but found `mixed`.'
 count = 1
@@ -1168,12 +1138,6 @@ count = 1
 file = "module/Core/src/Config/Options/RobotsOptions.php"
 code = "mixed-operand"
 message = "Casting `mixed` to `bool`."
-count = 1
-
-[[issues]]
-file = "module/Core/src/Config/Options/TrackingOptions.php"
-code = "less-specific-nested-argument-type"
-message = 'Argument type mismatch for argument #8 of `Shlinkio\Shlink\Core\Config\Options\TrackingOptions::__construct`: expected `array<array-key, string>`, but provided type `array<array-key, mixed>` is less specific.'
 count = 1
 
 [[issues]]
@@ -1292,15 +1256,9 @@ count = 1
 
 [[issues]]
 file = "module/Core/src/Config/PostProcessor/ShortUrlMethodsProcessor.php"
-code = "mixed-array-assignment"
-message = "Unsafe array assignment on type `nonnull`."
-count = 1
-
-[[issues]]
-file = "module/Core/src/Config/PostProcessor/ShortUrlMethodsProcessor.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
+count = 1
 
 [[issues]]
 file = "module/Core/src/Config/PostProcessor/ShortUrlMethodsProcessor.php"
@@ -1317,7 +1275,7 @@ count = 2
 [[issues]]
 file = "module/Core/src/Domain/Repository/DomainRepository.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `Happyr\DoctrineSpecification\Repository\EntitySpecificationRepositoryTrait::applySpecification`: expected `Happyr\DoctrineSpecification\Filter\Filter|Happyr\DoctrineSpecification\Query\QueryModifier`, but found `mixed`.'
+message = 'Invalid argument type for argument #2 of `Happyr\DoctrineSpecification\Repository\EntitySpecificationRepositoryTrait::applySpecification`: expected `Happyr\DoctrineSpecification\Filter\Filter|Happyr\DoctrineSpecification\Query\QueryModifier|null`, but found `mixed`.'
 count = 2
 
 [[issues]]
@@ -1639,18 +1597,6 @@ message = "Assigning `mixed` type to a variable may lead to unexpected behavior.
 count = 1
 
 [[issues]]
-file = "module/Core/src/ShortUrl/Repository/ShortUrlListRepository.php"
-code = "possibly-null-argument"
-message = 'Argument #2 of method `Happyr\DoctrineSpecification\Repository\EntitySpecificationRepositoryTrait::applySpecification` is possibly `null`, but parameter type `Happyr\DoctrineSpecification\Filter\Filter|Happyr\DoctrineSpecification\Query\QueryModifier` does not accept it.'
-count = 1
-
-[[issues]]
-file = "module/Core/src/ShortUrl/Repository/ShortUrlListRepository.php"
-code = "possibly-null-property-access"
-message = "Attempting to access a property on a possibly `null` value."
-count = 2
-
-[[issues]]
 file = "module/Core/src/ShortUrl/Repository/ShortUrlRepository.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
@@ -1681,39 +1627,9 @@ message = 'Could not infer a precise return type for function `Shlinkio\Shlink\C
 count = 1
 
 [[issues]]
-file = "module/Core/src/ShortUrl/Repository/ShortUrlRepository.php"
-code = "possibly-null-argument"
-message = 'Argument #2 of method `Happyr\DoctrineSpecification\Repository\EntitySpecificationRepositoryTrait::applySpecification` is possibly `null`, but parameter type `Happyr\DoctrineSpecification\Filter\Filter|Happyr\DoctrineSpecification\Query\QueryModifier` does not accept it.'
-count = 1
-
-[[issues]]
 file = "module/Core/src/ShortUrl/Resolver/PersistenceShortUrlRelationResolver.php"
 code = "less-specific-return-statement"
 message = 'Returned type `Doctrine\Common\Collections\ArrayCollection<array-key, Shlinkio\Shlink\Core\Tag\Entity\Tag>` is less specific than the declared return type `Doctrine\Common\Collections\Collection<int, Shlinkio\Shlink\Core\Tag\Entity\Tag>` for function `Shlinkio\Shlink\Core\ShortUrl\Resolver\PersistenceShortUrlRelationResolver::resolveTags`.'
-count = 1
-
-[[issues]]
-file = "module/Core/src/ShortUrl/Resolver/PersistenceShortUrlRelationResolver.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "module/Core/src/ShortUrl/Resolver/PersistenceShortUrlRelationResolver.php"
-code = "mixed-method-access"
-message = "Attempting to access a method on a non-object type (`mixed`)."
-count = 1
-
-[[issues]]
-file = "module/Core/src/ShortUrl/Resolver/PersistenceShortUrlRelationResolver.php"
-code = "property-type-coercion"
-message = 'A value of a less specific type `array<array-key, mixed>` is being assigned to property `$domainLocks` (array<string, Symfony\Component\Lock\SharedLockInterface>).'
-count = 1
-
-[[issues]]
-file = "module/Core/src/ShortUrl/Resolver/PersistenceShortUrlRelationResolver.php"
-code = "property-type-coercion"
-message = 'A value of a less specific type `array<array-key, mixed>` is being assigned to property `$tagLocks` (array<string, Symfony\Component\Lock\SharedLockInterface>).'
 count = 1
 
 [[issues]]
@@ -1780,12 +1696,6 @@ count = 1
 file = "module/Core/src/Tag/Paginator/Adapter/TagsPaginatorAdapter.php"
 code = "mixed-return-statement"
 message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\Tag\Paginator\Adapter\TagsPaginatorAdapter::getSlice`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "module/Core/src/Tag/Repository/TagRepository.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Doctrine\DBAL\Connection::quote`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
@@ -1897,12 +1807,6 @@ message = 'Invalid argument type for argument #5 of `Shlinkio\Shlink\Core\Visit\
 count = 1
 
 [[issues]]
-file = "module/Core/src/Visit/Repository/ShortUrlVisitsCountRepository.php"
-code = "possibly-null-argument"
-message = 'Argument #2 of method `Happyr\DoctrineSpecification\Repository\EntitySpecificationRepositoryTrait::applySpecification` is possibly `null`, but parameter type `Happyr\DoctrineSpecification\Filter\Filter|Happyr\DoctrineSpecification\Query\QueryModifier` does not accept it.'
-count = 1
-
-[[issues]]
 file = "module/Core/src/Visit/Repository/VisitDeleterRepository.php"
 code = "mixed-return-statement"
 message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\Visit\Repository\VisitDeleterRepository::deleteByShortUrl`. Saw type `mixed`.'
@@ -1917,7 +1821,7 @@ count = 1
 [[issues]]
 file = "module/Core/src/Visit/Repository/VisitDeleterRepository.php"
 code = "mixed-return-statement"
-message = "Could not infer a precise return type for function `{closure:module/Core/src/Visit/Repository/VisitDeleterRepository.php:41:39}`. Saw type `mixed`."
+message = "Could not infer a precise return type for function `{closure:module/Core/src/Visit/Repository/VisitDeleterRepository.php:44:39}`. Saw type `mixed`."
 count = 1
 
 [[issues]]
@@ -1953,14 +1857,8 @@ count = 1
 [[issues]]
 file = "module/Core/src/Visit/Repository/VisitIterationRepository.php"
 code = "mixed-method-access"
-message = "Attempting to access a method on a non-object type (`mixed`)."
+message = "Attempting to call method `getId()` on a non-object type (`mixed`)."
 count = 1
-
-[[issues]]
-file = "module/Core/src/Visit/Repository/VisitIterationRepository.php"
-code = "possibly-null-property-access"
-message = "Attempting to access a property on a possibly `null` value."
-count = 2
 
 [[issues]]
 file = "module/Core/src/Visit/Repository/VisitRepository.php"
@@ -2000,12 +1898,6 @@ count = 1
 
 [[issues]]
 file = "module/Core/src/Visit/Repository/VisitRepository.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Doctrine\DBAL\Connection::quote`: expected `string`, but found `mixed`.'
-count = 2
-
-[[issues]]
-file = "module/Core/src/Visit/Repository/VisitRepository.php"
 code = "mixed-return-statement"
 message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\Visit\Repository\VisitRepository::findMostRecentOrphanVisit`. Saw type `mixed`.'
 count = 1
@@ -2015,24 +1907,6 @@ file = "module/Core/src/Visit/Repository/VisitRepository.php"
 code = "mixed-return-statement"
 message = 'Could not infer a precise return type for function `Shlinkio\Shlink\Core\Visit\Repository\VisitRepository::resolveVisitsWithNativeQuery`. Saw type `mixed`.'
 count = 1
-
-[[issues]]
-file = "module/Core/src/Visit/Repository/VisitRepository.php"
-code = "possible-method-access-on-null"
-message = "Attempting to call a method on `null`."
-count = 2
-
-[[issues]]
-file = "module/Core/src/Visit/Repository/VisitRepository.php"
-code = "possibly-null-argument"
-message = 'Argument #2 of method `Happyr\DoctrineSpecification\Repository\EntitySpecificationRepositoryTrait::applySpecification` is possibly `null`, but parameter type `Happyr\DoctrineSpecification\Filter\Filter|Happyr\DoctrineSpecification\Query\QueryModifier` does not accept it.'
-count = 3
-
-[[issues]]
-file = "module/Core/src/Visit/Repository/VisitRepository.php"
-code = "possibly-null-property-access"
-message = "Attempting to access a property on a possibly `null` value."
-count = 2
 
 [[issues]]
 file = "module/Core/src/Visit/RequestTracker.php"
@@ -2060,12 +1934,6 @@ count = 1
 
 [[issues]]
 file = "module/Core/test-api/Action/RedirectTest.php"
-code = "invalid-array-element-key"
-message = "Invalid array key type."
-count = 1
-
-[[issues]]
-file = "module/Core/test-api/Action/RedirectTest.php"
 code = "invalid-iterator"
 message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
 count = 1
@@ -2081,6 +1949,12 @@ file = "module/Core/test-api/Action/RedirectTest.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
 count = 3
+
+[[issues]]
+file = "module/Core/test-api/Action/RedirectTest.php"
+code = "mixed-array-index"
+message = "Possibly invalid array key type."
+count = 1
 
 [[issues]]
 file = "module/Core/test-api/Action/RedirectTest.php"
@@ -2293,10 +2167,10 @@ message = 'A value of a less specific type `PHPUnit\Framework\MockObject\MockObj
 count = 1
 
 [[issues]]
-file = "module/Core/test/Geolocation/Middleware/IpGeolocationMiddlewareTest.php"
+file = "module/Core/test/Geolocation/Middleware/GeolocationMiddlewareTest.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 3
+count = 2
 
 [[issues]]
 file = "module/Core/test/Importer/ImportedLinksProcessorTest.php"
@@ -2308,18 +2182,6 @@ count = 1
 file = "module/Core/test/RedirectRule/Entity/ShortUrlRedirectRuleTest.php"
 code = "less-specific-argument"
 message = 'Argument type mismatch for argument #1 of `ShlinkioTest\Shlink\Core\RedirectRule\Entity\ShortUrlRedirectRuleTest::createRule`: expected `Doctrine\Common\Collections\ArrayCollection<int, Shlinkio\Shlink\Core\RedirectRule\Entity\RedirectCondition>`, but provided type `Doctrine\Common\Collections\ArrayCollection<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "module/Core/test/ShortUrl/Entity/ShortUrlTest.php"
-code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `PHPUnit\Framework\Assert::assertStringStartsWith`: expected `non-empty-string`, but possibly received `string`.'
-count = 1
-
-[[issues]]
-file = "module/Core/test/ShortUrl/Helper/ShortCodeUniquenessHelperTest.php"
-code = "redundant-comparison"
-message = "Redundant `<` comparison: left-hand side is always less than right-hand side."
 count = 1
 
 [[issues]]
@@ -2393,30 +2255,6 @@ file = "module/Core/test/Visit/VisitsTrackerTest.php"
 code = "string-member-selector"
 message = "This member selector uses a non-literal string type (`string`); its specific value cannot be statically determined."
 count = 3
-
-[[issues]]
-file = "module/Rest/src/Action/MercureInfoAction.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Cake\Chronos\Chronos::addDays`: expected `int`, but found `nonnull`.'
-count = 1
-
-[[issues]]
-file = "module/Rest/src/Action/MercureInfoAction.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `nonnull`."
-count = 1
-
-[[issues]]
-file = "module/Rest/src/Action/MercureInfoAction.php"
-code = "mixed-assignment"
-message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 1
-
-[[issues]]
-file = "module/Rest/src/Action/MercureInfoAction.php"
-code = "mixed-assignment"
-message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
-count = 1
 
 [[issues]]
 file = "module/Rest/src/Action/RedirectRule/SetRedirectRulesAction.php"
@@ -2818,7 +2656,7 @@ count = 3
 file = "module/Rest/test/Action/MercureInfoActionTest.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 2
+count = 3
 
 [[issues]]
 file = "module/Rest/test/Action/MercureInfoActionTest.php"
@@ -2956,10 +2794,4 @@ count = 1
 file = "module/Rest/test/Middleware/ShortUrl/ShortUrlOptionsPayloadMiddlewareTest.php"
 code = "invalid-type-cast"
 message = "Object of type `object` cast to `array`. Property visibility (public, protected, private) affects the resulting array."
-count = 1
-
-[[issues]]
-file = "module/Rest/test/Service/ApiKeyServiceTest.php"
-code = "redundant-comparison"
-message = "Redundant `<` comparison: left-hand side is always less than right-hand side."
 count = 1

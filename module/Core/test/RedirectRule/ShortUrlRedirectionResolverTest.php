@@ -6,6 +6,7 @@ namespace ShlinkioTest\Shlink\Core\RedirectRule;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Laminas\Diactoros\ServerRequestFactory;
+use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -18,7 +19,7 @@ use Shlinkio\Shlink\Core\RedirectRule\ShortUrlRedirectionResolver;
 use Shlinkio\Shlink\Core\RedirectRule\ShortUrlRedirectRuleServiceInterface;
 use Shlinkio\Shlink\Core\ShortUrl\Entity\ShortUrl;
 
-use const Shlinkio\Shlink\IP_ADDRESS_REQUEST_ATTRIBUTE;
+use const Shlinkio\Shlink\Geolocation\IP_ADDRESS_REQUEST_ATTRIBUTE;
 use const ShlinkioTest\Shlink\ANDROID_USER_AGENT;
 use const ShlinkioTest\Shlink\IOS_USER_AGENT;
 use const ShlinkioTest\Shlink\WINDOWS_USER_AGENT;
@@ -28,6 +29,7 @@ class ShortUrlRedirectionResolverTest extends TestCase
     private ShortUrlRedirectionResolver $resolver;
     private ShortUrlRedirectRuleServiceInterface&MockObject $ruleService;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->ruleService = $this->createMock(ShortUrlRedirectRuleServiceInterface::class);

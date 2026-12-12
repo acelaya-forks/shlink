@@ -82,7 +82,7 @@ class EditShortUrlTest extends ApiTestCase
 
         $resp = $this->callApiWithKey(self::METHOD_PATCH, $url, [
             RequestOptions::JSON => [
-                'longUrl' => 'https://shlink.io',
+                'longUrl' => 'https://getshlink.org',
             ],
         ]);
 
@@ -157,6 +157,6 @@ class EditShortUrlTest extends ApiTestCase
             'example.com',
             'https://blog.alejandrocelaya.com/2019/04/27/considerations-to-properly-use-open-source-software-projects/',
         ];
-        yield 'no domain' => [null, 'https://shlink.io/documentation/'];
+        yield 'no domain' => [null, 'https://getshlink.org/documentation/'];
     }
 }

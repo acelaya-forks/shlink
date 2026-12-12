@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ShlinkioTest\Shlink\CLI\Command\Api;
 
+use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -20,6 +21,7 @@ class InitialApiKeyCommandTest extends TestCase
     private CommandTester $commandTester;
     private MockObject&ApiKeyServiceInterface $apiKeyService;
 
+    #[Override]
     public function setUp(): void
     {
         $this->apiKeyService = $this->createMock(ApiKeyServiceInterface::class);
@@ -49,8 +51,8 @@ class InitialApiKeyCommandTest extends TestCase
         yield 'api key created, verbose' => [ApiKey::create(), true, ''];
         yield 'no api key created, no verbose' => [null, false, ''];
         yield 'no api key created, verbose' => [null, true, <<<OUT
-                Other API keys already exist. Initial API key creation skipped.
+            Other API keys already exist. Initial API key creation skipped.
 
-                OUT];
+            OUT];
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shlinkio\Shlink\Core\Matomo;
 
 use MatomoTracker;
+use Override;
 use Shlinkio\Shlink\Core\Exception\RuntimeException;
 
 readonly class MatomoTrackerBuilder implements MatomoTrackerBuilderInterface
@@ -16,9 +17,10 @@ readonly class MatomoTrackerBuilder implements MatomoTrackerBuilderInterface
     /**
      * @throws RuntimeException If there's any missing matomo parameter
      */
+    #[Override]
     public function buildMatomoTracker(): MatomoTracker
     {
-        $siteId = $this->options->siteId();
+        $siteId = $this->options->siteId;
         if ($siteId === null || $this->options->baseUrl === null || $this->options->apiToken === null) {
             throw new RuntimeException(
                 'Cannot create MatomoTracker. Either site ID, base URL or api token are not defined',

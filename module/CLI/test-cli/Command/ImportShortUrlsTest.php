@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ShlinkioCliTest\Shlink\CLI\Command;
 
+use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Shlinkio\Shlink\CLI\Command\ShortUrl\ListShortUrlsCommand;
 use Shlinkio\Shlink\Core\Domain\Entity\Domain;
@@ -22,6 +23,7 @@ class ImportShortUrlsTest extends CliTestCase
 {
     private false|string|null $tempCsvFile = null;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->tempCsvFile = tempnam(sys_get_temp_dir(), 'shlink_csv');
@@ -38,13 +40,14 @@ class ImportShortUrlsTest extends CliTestCase
             $handle,
             <<<CSV
                 longURL;tags;domain;short code;Title
-                https://shlink.io;foo,baz;s.test;testing-default-domain-import-1;
+                https://getshlink.org;foo,baz;s.test;testing-default-domain-import-1;
                 https://example.com;foo;s.test;testing-default-domain-import-2;
                 CSV,
         );
         fclose($handle);
     }
 
+    #[Override]
     protected function tearDown(): void
     {
         if (is_string($this->tempCsvFile)) {
@@ -61,7 +64,7 @@ class ImportShortUrlsTest extends CliTestCase
 
         [$output] = $this->exec([ImportCommand::NAME, 'csv'], [$this->tempCsvFile, ';']);
 
-        self::assertStringContainsString('https://shlink.io: Imported', $output);
+        self::assertStringContainsString('https://getshlink.org: Imported', $output);
         self::assertStringContainsString('https://example.com: Imported', $output);
 
         [$listOutput1] = $this->exec(

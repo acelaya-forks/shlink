@@ -8,17 +8,20 @@ use Cake\Chronos\Chronos;
 use Doctrine\Common\DataFixtures\AbstractFixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+use Override;
 use Shlinkio\Shlink\Core\ShortUrl\Entity\ShortUrl;
 use Shlinkio\Shlink\Core\Visit\Entity\Visit;
 use Shlinkio\Shlink\Core\Visit\Model\Visitor;
 
 class VisitsFixture extends AbstractFixture implements DependentFixtureInterface
 {
+    #[Override]
     public function getDependencies(): array
     {
         return [ShortUrlsFixture::class];
     }
 
+    #[Override]
     public function load(ObjectManager $manager): void
     {
         /** @var ShortUrl $abcShortUrl */
@@ -44,7 +47,7 @@ class VisitsFixture extends AbstractFixture implements DependentFixtureInterface
         ));
         $manager->persist(Visit::forValidShortUrl(
             $defShortUrl,
-            Visitor::fromParams('shlink-tests-agent', 'https://app.shlink.io', ''),
+            Visitor::fromParams('shlink-tests-agent', 'https://app.getshlink.org', ''),
         ));
 
         /** @var ShortUrl $ghiShortUrl */
@@ -55,7 +58,7 @@ class VisitsFixture extends AbstractFixture implements DependentFixtureInterface
         ));
         $manager->persist(Visit::forValidShortUrl(
             $ghiShortUrl,
-            Visitor::fromParams('shlink-tests-agent', 'https://app.shlink.io', ''),
+            Visitor::fromParams('shlink-tests-agent', 'https://app.getshlink.org', ''),
         ));
 
         // Orphan visits (s.test is the default domain in tests env)

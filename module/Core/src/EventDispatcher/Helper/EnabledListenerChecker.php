@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace Shlinkio\Shlink\Core\EventDispatcher\Helper;
 
+use Override;
 use Shlinkio\Shlink\Common\Mercure\MercureOptions;
 use Shlinkio\Shlink\Core\Config\Options\RabbitMqOptions;
 use Shlinkio\Shlink\Core\EventDispatcher;
 use Shlinkio\Shlink\Core\Matomo\MatomoOptions;
 use Shlinkio\Shlink\EventDispatcher\Listener\EnabledListenerCheckerInterface;
-use Shlinkio\Shlink\IpGeolocation\GeoLite2\GeoLite2Options;
+use Shlinkio\Shlink\Geolocation\GeoLite2\GeoLite2Options;
 
 readonly class EnabledListenerChecker implements EnabledListenerCheckerInterface
 {
@@ -21,6 +22,7 @@ readonly class EnabledListenerChecker implements EnabledListenerCheckerInterface
         private MatomoOptions $matomoOptions,
     ) {}
 
+    #[Override]
     public function shouldRegisterListener(string $event, string $listener, bool $isAsync): bool
     {
         if (!$isAsync) {
