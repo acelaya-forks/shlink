@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
-## [5.2.0] - 2026-12-11
+## [5.2.0] - 2026-12-12
 ### Added
 * [#2671](https://github.com/getshlink/shlink/issues/2671) Add support for Mercure 1.0.
 * [#2646](https://github.com/getshlink/shlink/issues/2646) Add support for Cloudflare geolocation headers as an alternative or a complement to GeoLite2.
