@@ -27,7 +27,8 @@ final readonly class ShortUrlEdition implements TitleResolutionModelInterface
     public bool $titleWasProvided;
 
     /**
-     * @param positive-int|NoValue|null $maxVisits
+     * @fixme DEPRECATED: Require maxVisits to be positive-int in Shlink 6
+     * @param int|NoValue|null $maxVisits
      * @param string[]|null $tags
      */
     public function __construct(

@@ -31,6 +31,7 @@ final readonly class ShortUrlCreation implements TitleResolutionModelInterface
     public string|null $pathPrefix;
 
     /**
+     * @fixme DEPRECATED: Require maxVisits to be positive-int in Shlink 6
      * @param string[] $tags
      * @param int<4, max> $shortCodeLength
      */
