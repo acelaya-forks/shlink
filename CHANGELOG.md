@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [5.2.1] - 2026-12-19
+### Added
+* *Nothing*
+
+### Changed
+* *Nothing*
+
+### Deprecated
+* *Nothing*
+
+### Removed
+* *Nothing*
+
+### Fixed
+* [#2720](https://github.com/getshlink/shlink/issues/2720) Fix 500 error returned when visiting a short URL with an invalid date in a date-related redirect condition.
+* [#2723](https://github.com/getshlink/shlink/issues/2723) Allow `maxVisits` to be lower than 0 both in short URL creation and edition.
+
+  Up until now, it was rejected during edition only, but allowed on creation, potentially causing a short URL that was successfully created, to not be editable if the same info is forwarded.
+
+  This is deprecated though, as it should have always required a positive number in both cases. Shlink 6 will change this for both.
+
+* [#2730](https://github.com/getshlink/shlink/issues/2730) Reduce flakiness in docker builds by allowing the GitHub token to be passed as a secret.
+
+
 ## [5.2.0] - 2026-12-12
 ### Added
 * [#2671](https://github.com/getshlink/shlink/issues/2671) Add support for Mercure 1.0.

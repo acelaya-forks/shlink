@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace ShlinkioApiTest\Shlink\Rest\Fixtures;
 
+use Cake\Chronos\Chronos;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\DataFixtures\AbstractFixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
 use Override;
 use Shlinkio\Shlink\Core\Model\DeviceType;
@@ -89,6 +91,39 @@ class ShortUrlRedirectRulesFixture extends AbstractFixture implements DependentF
         );
         $manager->persist($linuxRule);
 
+        $invalidBeforeDateCondition = RedirectCondition::forBeforeDate(Chronos::now());
+        $invalidBeforeDateRule = new ShortUrlRedirectRule(
+            shortUrl: $defShortUrl,
+            priority: 8,
+            longUrl: 'https://example.com/invalid-before-date',
+            conditions: new ArrayCollection([$invalidBeforeDateCondition]),
+        );
+        $manager->persist($invalidBeforeDateRule);
+
+        $invalidAfterDateCondition = RedirectCondition::forAfterDate(Chronos::now());
+        $invalidAfterDateRule = new ShortUrlRedirectRule(
+            shortUrl: $defShortUrl,
+            priority: 9,
+            longUrl: 'https://example.com/invalid-after-date',
+            conditions: new ArrayCollection([$invalidAfterDateCondition]),
+        );
+        $manager->persist($invalidAfterDateRule);
+
         $manager->flush();
+
+        if ($manager instanceof EntityManagerInterface) {
+            $connection = $manager->getConnection();
+            $connection->update(
+                'redirect_conditions',
+                ['match_value' => 'not-a-date'],
+                ['id' => $invalidBeforeDateCondition->getId()],
+            );
+            $connection->update(
+                'redirect_conditions',
+                ['match_value' => '2025-02-30'],
+                ['id' => $invalidAfterDateCondition->getId()],
+            );
+            $manager->clear();
+        }
     }
 }

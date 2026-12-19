@@ -23,6 +23,7 @@ use function Shlinkio\Shlink\Core\ArrayUtils\some;
 use function Shlinkio\Shlink\Core\geolocationFromRequest;
 use function Shlinkio\Shlink\Core\normalizeLocale;
 use function Shlinkio\Shlink\Core\splitLocale;
+use function Shlinkio\Shlink\Core\tryParseDate;
 use function Shlinkio\Shlink\Geolocation\ipAddressFromRequest;
 use function sprintf;
 use function strcasecmp;
@@ -224,12 +225,14 @@ class RedirectCondition extends AbstractEntity implements JsonSerializable
 
     private function matchesBeforeDate(): bool
     {
-        return Chronos::now()->lessThan(Chronos::parse($this->matchValue));
+        $date = tryParseDate($this->matchValue);
+        return $date !== null && Chronos::now()->lessThan($date);
     }
 
     private function matchesAfterDate(): bool
     {
-        return Chronos::now()->greaterThan(Chronos::parse($this->matchValue));
+        $date = tryParseDate($this->matchValue);
+        return $date !== null && Chronos::now()->greaterThan($date);
     }
 
     private function matchesBrowser(ServerRequestInterface $request): bool

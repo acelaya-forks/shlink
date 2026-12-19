@@ -108,6 +108,34 @@ class SetRedirectRulesTest extends ApiTestCase
             ],
         ],
     ]], 'invalid country code')]
+    #[TestWith([[
+        'redirectRules' => [
+            [
+                'longUrl' => 'https://example.com',
+                'conditions' => [
+                    [
+                        'type' => 'before-date',
+                        'matchKey' => null,
+                        'matchValue' => 'not-a-date',
+                    ],
+                ],
+            ],
+        ],
+    ]], 'invalid before-date')]
+    #[TestWith([[
+        'redirectRules' => [
+            [
+                'longUrl' => 'https://example.com',
+                'conditions' => [
+                    [
+                        'type' => 'after-date',
+                        'matchKey' => null,
+                        'matchValue' => '2025-02-30',
+                    ],
+                ],
+            ],
+        ],
+    ]], 'invalid after-date')]
     public function errorIsReturnedWhenInvalidDataIsProvided(array $bodyPayload): void
     {
         $response = $this->callApiWithKey(self::METHOD_POST, '/short-urls/abc123/redirect-rules', [

@@ -10,6 +10,7 @@ use Shlinkio\Shlink\Core\Util\IpAddressUtils;
 
 use function Shlinkio\Shlink\Core\ArrayUtils\contains;
 use function Shlinkio\Shlink\Core\enumValues;
+use function Shlinkio\Shlink\Core\tryParseDate;
 
 use const Shlinkio\Shlink\ISO_COUNTRY_CODES;
 
@@ -39,6 +40,7 @@ enum RedirectConditionType: string
             RedirectConditionType::IP_ADDRESS => IpAddressUtils::isStaticIpCidrOrWildcard($value),
             RedirectConditionType::GEOLOCATION_COUNTRY_CODE => contains($value, ISO_COUNTRY_CODES),
             RedirectConditionType::QUERY_PARAM => $value !== '',
+            RedirectConditionType::BEFORE_DATE, RedirectConditionType::AFTER_DATE => tryParseDate($value) !== null,
             default => true,
         };
     }

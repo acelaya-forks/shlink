@@ -58,6 +58,8 @@ class EditShortUrlTest extends ApiTestCase
         yield [['validSince' => $now->addMonths(1)->toAtomString()]];
         yield [['validUntil' => $now->subMonths(1)->toAtomString()]];
         yield [['maxVisits' => 20]];
+        yield [['maxVisits' => 0]];
+        yield [['maxVisits' => -5]];
         yield [['validUntil' => $now->addYears(1)->toAtomString(), 'maxVisits' => 100]];
         yield [[
             'validSince' => $now->subYears(1)->toAtomString(),

@@ -6,6 +6,7 @@ namespace Shlinkio\Shlink\Core;
 
 use BackedEnum;
 use Cake\Chronos\Chronos;
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping\Builder\FieldBuilder;
 use donatj\UserAgent\UserAgent;
 use donatj\UserAgent\UserAgentParser;
@@ -16,6 +17,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Shlinkio\Shlink\Common\Util\DateRange;
 use Shlinkio\Shlink\Core\ShortUrl\Model\ShortUrlMode;
 use Shlinkio\Shlink\Geolocation\Model\Location;
+use Throwable;
 
 use function array_keys;
 use function array_map;
@@ -46,6 +48,25 @@ function generateRandomShortCode(int $length, ShortUrlMode $mode = ShortUrlMode:
         ? '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
         : '0123456789abcdefghijklmnopqrstuvwxyz';
     return $nanoIdClient->formattedId($alphabet, $length);
+}
+
+function tryParseDate(string|null $value): Chronos|null
+{
+    if ($value === null || trim($value) === '') {
+        return null;
+    }
+
+    try {
+        $date = Chronos::parse($value);
+        $lastErrors = DateTimeImmutable::getLastErrors();
+        if ($lastErrors !== false && ($lastErrors['warning_count'] > 0 || $lastErrors['error_count'] > 0)) {
+            return null;
+        }
+
+        return $date;
+    } catch (Throwable) {
+        return null;
+    }
 }
 
 function parseDateFromQuery(array $query, string $dateName): Chronos|null

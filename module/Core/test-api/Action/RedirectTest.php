@@ -86,6 +86,19 @@ class RedirectTest extends ApiTestCase
         self::assertEquals($expectedRedirect, $response->getHeaderLine('Location'));
     }
 
+    #[Test]
+    public function redirectFallsBackWhenStoredDateConditionsAreInvalid(): void
+    {
+        // The fixture stores an invalid before-date and after-date for this short URL.
+        $response = $this->callShortUrl('def456');
+
+        self::assertEquals(self::STATUS_FOUND, $response->getStatusCode());
+        self::assertEquals(
+            'https://blog.alejandrocelaya.com/2017/12/09/acmailer-7-0-the-most-important-release-in-a-long-time/',
+            $response->getHeaderLine('Location'),
+        );
+    }
+
     public static function provideRequestOptions(): iterable
     {
         yield 'android' => [
@@ -110,10 +123,6 @@ class RedirectTest extends ApiTestCase
             [
                 RequestOptions::HEADERS => ['User-Agent' => WINDOWS_USER_AGENT],
             ],
-            'https://blog.alejandrocelaya.com/2017/12/09/acmailer-7-0-the-most-important-release-in-a-long-time/',
-        ];
-        yield 'unknown' => [
-            [],
             'https://blog.alejandrocelaya.com/2017/12/09/acmailer-7-0-the-most-important-release-in-a-long-time/',
         ];
         yield 'rule: english and foo' => [

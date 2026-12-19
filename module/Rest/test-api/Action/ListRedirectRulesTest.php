@@ -114,6 +114,28 @@ class ListRedirectRulesTest extends ApiTestCase
                     ],
                 ],
             ],
+            [
+                'longUrl' => 'https://example.com/invalid-before-date',
+                'priority' => 8,
+                'conditions' => [
+                    [
+                        'type' => 'before-date',
+                        'matchKey' => null,
+                        'matchValue' => 'not-a-date',
+                    ],
+                ],
+            ],
+            [
+                'longUrl' => 'https://example.com/invalid-after-date',
+                'priority' => 9,
+                'conditions' => [
+                    [
+                        'type' => 'after-date',
+                        'matchKey' => null,
+                        'matchValue' => '2025-02-30',
+                    ],
+                ],
+            ],
         ],
     ])]
     public function returnsListOfRulesForShortUrl(string $shortCode, array $expectedRules): void
