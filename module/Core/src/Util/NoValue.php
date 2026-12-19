@@ -25,7 +25,7 @@ enum NoValue
 
     /**
      * @template T
-     * @param T|null $value
+     * @param T $value
      * @return (T is NoValue::NO_VALUE ? null : T)
      */
     public static function resolve(mixed $value): mixed

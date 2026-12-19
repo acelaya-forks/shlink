@@ -28,7 +28,6 @@ final readonly class ShortUrlEdition implements TitleResolutionModelInterface
 
     /**
      * @fixme DEPRECATED: Require maxVisits to be positive-int in Shlink 6
-     * @param int|NoValue|null $maxVisits
      * @param string[]|null $tags
      */
     public function __construct(
@@ -48,6 +47,7 @@ final readonly class ShortUrlEdition implements TitleResolutionModelInterface
         $this->validUntil = normalizeOptionalDate(NoValue::resolve($validUntil));
         $this->validUntilWasProvided = $validUntil !== NoValue::NO_VALUE;
 
+        // @mago-ignore analysis:invalid-property-assignment-value
         $this->maxVisits = NoValue::resolve($maxVisits);
         $this->maxVisitsWasProvided = $maxVisits !== NoValue::NO_VALUE;
 
