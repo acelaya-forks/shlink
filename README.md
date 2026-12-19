@@ -3,7 +3,7 @@
 [![Build Status](https://img.shields.io/github/actions/workflow/status/getshlink/shlink/ci.yml?branch=develop&logo=github&style=flat-square)](https://github.com/getshlink/shlink/actions/workflows/ci.yml?query=workflow%3A%22Continuous+integration%22)
 [![Code Coverage](https://img.shields.io/codecov/c/gh/getshlink/shlink/develop?style=flat-square)](https://app.codecov.io/gh/getshlink/shlink)
 [![Latest Stable Version](https://img.shields.io/github/release/getshlink/shlink.svg?style=flat-square)](https://packagist.org/packages/getshlink/shlink)
-[![Docker pulls](https://img.shields.io/docker/pulls/getshlink/shlink.svg?logo=docker&style=flat-square)](https://hub.docker.com/r/getshlink/shlink/)
+[![Docker pulls](https://img.shields.io/docker/pulls/shlinkio/shlink.svg?logo=docker&style=flat-square)](https://hub.docker.com/r/shlinkio/shlink/)
 [![License](https://img.shields.io/github/license/getshlink/shlink.svg?style=flat-square)](https://github.com/getshlink/shlink/blob/main/LICENSE)
 
 [![Mastodon](https://img.shields.io/mastodon/follow/109329425426175098?color=%236364ff&domain=https%3A%2F%2Ffosstodon.org&label=follow&logo=mastodon&logoColor=white&style=flat-square)](https://fosstodon.org/@shlinkio)
