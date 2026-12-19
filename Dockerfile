@@ -28,7 +28,12 @@ RUN \
 COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
 
 # Install sqlsrv driver for x86_64 builds
-RUN if [ $(uname -m) == "x86_64" ]; then \
+RUN --mount=type=secret,id=GITHUB_TOKEN,env=GITHUB_TOKEN \
+    if [ $(uname -m) == "x86_64" ]; then \
+      # Pie needs the COMPOSER_AUTH env var to be set so that downloading from GitHub API does not hit API limits
+      if [ -n "${GITHUB_TOKEN:-}" ]; then \
+        export COMPOSER_AUTH="$(php -r 'echo json_encode(["github-oauth" => ["github.com" => getenv("GITHUB_TOKEN")]], JSON_THROW_ON_ERROR);')"; \
+      fi && \
       apk add --no-cache --virtual .phpize-deps ${PHPIZE_DEPS} unixodbc-dev && \
       wget https://download.microsoft.com/download/${MS_ODBC_DOWNLOAD}/msodbcsql${MS_ODBC_SQL_VERSION}-1_amd64.apk && \
       apk add --allow-untrusted msodbcsql${MS_ODBC_SQL_VERSION}-1_amd64.apk && \
@@ -53,7 +58,10 @@ FROM base
 LABEL maintainer="Alejandro Celaya <alejandro@alejandrocelaya.com>"
 
 COPY --from=builder --chown=${USER_ID} /etc/shlink .
-RUN ln -s /etc/shlink/bin/cli /usr/local/bin/shlink && \
+# If the GITHUB_TOKEN secret was provided at build time, expose it as an env var of the same name, to avoid hitting
+# GitHub API limits when downloading the rr binary
+RUN --mount=type=secret,id=GITHUB_TOKEN,env=GITHUB_TOKEN \
+    ln -s /etc/shlink/bin/cli /usr/local/bin/shlink && \
     if [ "$SHLINK_RUNTIME" == 'rr' ]; then \
       php ./vendor/bin/rr get --no-interaction --no-config --location bin/ && chmod +x bin/rr ; \
     fi;
