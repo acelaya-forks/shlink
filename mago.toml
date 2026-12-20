@@ -51,6 +51,18 @@ no-empty-loop = {
         "module/Rest/test-db"
     ]
 }
+excessive-method-length = {
+    exclude = [
+        "module/CLI/test",
+        "module/CLI/test-cli",
+        "module/Core/test",
+        "module/Core/test-api",
+        "module/Core/test-db",
+        "module/Rest/test",
+        "module/Rest/test-api",
+        "module/Rest/test-db"
+    ]
+}
 ambiguous-function-call = {
     exclude = [
         "module/Core/functions",
