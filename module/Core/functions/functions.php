@@ -238,11 +238,9 @@ function enumSide(string $enum, string $type): array
         $cache = [];
     }
 
-    return (
-        $cache[$type][$enum] ?? ($cache[$type][$enum] = array_map(
-            static fn (BackedEnum $entry) => (string) ($type === 'name' ? $entry->name : $entry->value),
-            $enum::cases(),
-        ))
+    return $cache[$type][$enum] ??= array_map(
+        static fn (BackedEnum $entry) => (string) ($type === 'name' ? $entry->name : $entry->value),
+        $enum::cases(),
     );
 }
 

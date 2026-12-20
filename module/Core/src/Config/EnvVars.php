@@ -112,7 +112,7 @@ enum EnvVars: string
             return null;
         }
 
-        $content = file_get_contents($file);
+        $content = file_get_contents((string) $file);
         return $content ? parseEnvVar($content) : null;
     }
 
