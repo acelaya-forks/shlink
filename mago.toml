@@ -15,53 +15,16 @@ literal-separator = true
 
 [linter.rules]
 no-literal-password = {
-    exclude = [
-        "config/test",
-        "module/CLI/test",
-        "module/CLI/test-cli",
-        "module/Core/test",
-        "module/Core/test-api",
-        "module/Core/test-db",
-        "module/Rest/test",
-        "module/Rest/test-api",
-        "module/Rest/test-db"
-    ]
+    exclude = ["module/{CLI,Core,Rest}/test*/**", "config/test"]
 }
 no-empty-catch-clause = {
-    exclude = [
-        "module/CLI/test",
-        "module/CLI/test-cli",
-        "module/Core/test",
-        "module/Core/test-api",
-        "module/Core/test-db",
-        "module/Rest/test",
-        "module/Rest/test-api",
-        "module/Rest/test-db"
-    ]
+    exclude = ["module/{CLI,Core,Rest}/test*/**"]
 }
 no-empty-loop = {
-    exclude = [
-        "module/CLI/test",
-        "module/CLI/test-cli",
-        "module/Core/test",
-        "module/Core/test-api",
-        "module/Core/test-db",
-        "module/Rest/test",
-        "module/Rest/test-api",
-        "module/Rest/test-db"
-    ]
+    exclude = ["module/{CLI,Core,Rest}/test*/**"]
 }
 excessive-method-length = {
-    exclude = [
-        "module/CLI/test",
-        "module/CLI/test-cli",
-        "module/Core/test",
-        "module/Core/test-api",
-        "module/Core/test-db",
-        "module/Rest/test",
-        "module/Rest/test-api",
-        "module/Rest/test-db"
-    ]
+    exclude = ["module/{CLI,Core,Rest}/test*/**"]
 }
 ambiguous-function-call = {
     exclude = [
