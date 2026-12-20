@@ -36,7 +36,7 @@ The idea is that you can just generate a container using the image and provide t
 
 First, make sure the host where you are going to run shlink fulfills these requirements:
 
-* PHP 8.4, 8.5 or 8.6
+* PHP 8.5 or 8.6
 * The next PHP extensions: json, curl, pdo, intl, gd and gmp/bcmath.
     * apcu extension is recommended if you don't plan to use RoadRunner.
     * sockets and bcmath extensions are required if you want to integrate with a RabbitMQ instance.
