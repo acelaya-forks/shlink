@@ -31,6 +31,8 @@ COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
 RUN --mount=type=secret,id=GITHUB_TOKEN,env=GITHUB_TOKEN \
     if [ $(uname -m) == "x86_64" ]; then \
       # Pie needs the COMPOSER_AUTH env var to be set so that downloading from GitHub API does not hit API limits
+      # COMPOSER_AUTH: https://getcomposer.org/doc/articles/authentication-for-private-packages.md#authentication-using-the-composer_auth-environment-variable
+      # github-oauth: https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth
       if [ -n "${GITHUB_TOKEN:-}" ]; then \
         export COMPOSER_AUTH="$(php -r 'echo json_encode(["github-oauth" => ["github.com" => getenv("GITHUB_TOKEN")]], JSON_THROW_ON_ERROR);')"; \
       fi && \
