@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+### Added
+* *Nothing*
+
+### Changed
+* *Nothing*
+
+### Deprecated
+* *Nothing*
+
+### Removed
+* [#2728](https://github.com/getshlink/shlink/issues/2728) Drop support for PHP 8.4
+
+### Fixed
+* *Nothing*
+
+
 ## [5.2.1] - 2026-12-19
 ### Added
 * *Nothing*

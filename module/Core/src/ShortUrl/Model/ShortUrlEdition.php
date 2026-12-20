@@ -58,23 +58,10 @@ final readonly class ShortUrlEdition implements TitleResolutionModelInterface
     #[Override]
     public function withResolvedTitle(string $title): static
     {
-        // TODO Use clone with once PHP 8.4 is no longer supported
-        // return clone($this, [
-        //     'title' => $title,
-        //     'titleWasAutoResolved' => true,
-        // ]);
-
-        return new self(
-            longUrl: $this->longUrl,
-            validSince: $this->validSince,
-            validUntil: $this->validUntil,
-            maxVisits: $this->maxVisits,
-            tags: $this->tags,
-            title: $title,
-            titleWasAutoResolved: true,
-            crawlable: $this->crawlable,
-            forwardQuery: $this->forwardQuery,
-        );
+        return clone($this, [
+            'title' => $title,
+            'titleWasAutoResolved' => true,
+        ]);
     }
 
     #[Override]

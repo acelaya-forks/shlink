@@ -90,31 +90,10 @@ final readonly class ShortUrlCreation implements TitleResolutionModelInterface
     #[Override]
     public function withResolvedTitle(string $title): static
     {
-        // TODO Use clone with once PHP 8.4 is no longer supported
-        // return clone($this, [
-        //     'title' => $title,
-        //     'titleWasAutoResolved' => true,
-        // ]);
-
-        return new self(
-            longUrl: $this->longUrl,
-            validSince: $this->validSince,
-            validUntil: $this->validUntil,
-            shortUrlMode: $this->shortUrlMode,
-            multiSegmentSlugsEnabled: $this->multiSegmentSlugsEnabled,
-            customSlug: $this->customSlug,
-            pathPrefix: $this->pathPrefix,
-            maxVisits: $this->maxVisits,
-            findIfExists: $this->findIfExists,
-            domain: $this->domain,
-            shortCodeLength: $this->shortCodeLength,
-            apiKey: $this->apiKey,
-            tags: $this->tags,
-            title: $title,
-            titleWasAutoResolved: true,
-            crawlable: $this->crawlable,
-            forwardQuery: $this->forwardQuery,
-        );
+        return clone($this, [
+            'title' => $title,
+            'titleWasAutoResolved' => true,
+        ]);
     }
 
     public function hasValidSince(): bool
